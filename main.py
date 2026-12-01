@@ -6,16 +6,26 @@ def menu():
         resposta = ler_inteiro("Sua resposta: ")
 
         if resposta == 1:
-            titulo = input("Titulo: ")
-            adicionar(titulo)
+            titulo = input("Titulo: ").strip()
+            while True:
+                if titulo == '':
+                    print("Adicione o nome da tarefa!\n")
+                    titulo = input("Titulo: ").strip()
+                else:
+                    adicionar(titulo)
+                    break
             print("Titulo adicionado com sucesso!\n")
         elif resposta == 2:
-            for idt, titulo, status in listar():
-                if status == 1:
-                    status = "concluido"
-                else:
-                    status = "pendente"
-                print(f"{idt} - {titulo} x {status}\n")
+            tarefas = listar()
+            if tarefas:
+                for idt, titulo, status in tarefas:
+                    if status == 1:
+                        status = "concluido"
+                    else:
+                        status = "pendente"
+                    print(f"{idt} - {titulo} x {status}\n")
+            else:
+                print("Nenhuma tarefa encontrada!\n")
         elif resposta == 3:
             idt = ler_inteiro("ID: ")
             concluido(idt)
