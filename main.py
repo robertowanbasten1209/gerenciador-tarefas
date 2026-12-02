@@ -27,9 +27,15 @@ def menu():
             else:
                 print("Nenhuma tarefa encontrada!\n")
         elif resposta == 3:
-            idt = ler_inteiro("ID: ")
-            concluido(idt)
-            print(f"Tarefa {idt} concluida\n")
+            posicao = ler_inteiro("ID: ")
+            tarefas = listar()
+            if 1 <= posicao <= len(tarefas):
+                tarefa = tarefas[posicao - 1]
+                idt = tarefa[0]
+                concluido(idt)
+                print(f"Tarefa concluida\n")
+            else:
+                print("ID de tarefa não encontrada\n")
         elif resposta == 4:
             tarefas = listar()
             posicao = ler_inteiro("ID: ")
@@ -39,7 +45,7 @@ def menu():
                 excluir(idt)
                 print(f"Tarefa excluida com sucesso!\n")
             else:
-                print("Número Inválido")
+                print("ID de tarefa não encontrada\n")
         elif resposta == 0:
             break
         else:
