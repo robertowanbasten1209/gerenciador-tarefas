@@ -25,7 +25,7 @@
         <tbody>
             {%for id,titulo,concluida in tarefas%}
                 <tr>
-                    <td>{{id}}</td>
+                    <td>{{loop.index}}</td>
                     <td>{{titulo}}</td>
                     <td>
                         {% if concluida == 1 %}

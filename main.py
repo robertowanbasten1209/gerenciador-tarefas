@@ -18,12 +18,12 @@ def menu():
         elif resposta == 2:
             tarefas = listar()
             if tarefas:
-                for idt, titulo, status in tarefas:
+                for posicao, (idt, titulo, status) in enumerate(tarefas, start=1):
                     if status == 1:
                         status = "concluido"
                     else:
                         status = "pendente"
-                    print(f"{idt} - {titulo} x {status}\n")
+                    print(f"{posicao} - {titulo} x {status}\n")
             else:
                 print("Nenhuma tarefa encontrada!\n")
         elif resposta == 3:
@@ -31,9 +31,15 @@ def menu():
             concluido(idt)
             print(f"Tarefa {idt} concluida\n")
         elif resposta == 4:
-            idt = ler_inteiro("ID: ")
-            excluir(idt)
-            print(f"Tarefa {idt} excluida com sucesso!\n")
+            tarefas = listar()
+            posicao = ler_inteiro("ID: ")
+            if 1 <= posicao <= len(tarefas):
+                tarefa = tarefas[posicao - 1]
+                idt = tarefa[0]
+                excluir(idt)
+                print(f"Tarefa excluida com sucesso!\n")
+            else:
+                print("Número Inválido")
         elif resposta == 0:
             break
         else:
