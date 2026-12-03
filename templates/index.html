@@ -35,7 +35,7 @@
                         {% endif %}
                     </td>
                     <td>
-                        {% if concluida == 0%}
+                        {% if concluida == 0 %}
                             <div class="acoes">
                                 <form action="/concluir/{{id}}" method="post">
                                     <button class="concluir" type="submit">Concluido</button>
@@ -46,6 +46,10 @@
                                                         </form>
                             </div>
                     </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="nenhuma_tarefa">Nenhuma tarefa cadastrada</td>
                 </tr>
             {% endfor %}    
         </tbody>

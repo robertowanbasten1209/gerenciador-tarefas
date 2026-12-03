@@ -107,3 +107,9 @@ td{
 tr:last-child td{
     border-bottom: none;
 }
+
+.nenhuma_tarefa{
+    color: #94a3b8;
+    font-style: italic;
+    padding: 24px;
+}

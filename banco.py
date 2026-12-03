@@ -17,7 +17,7 @@ def adicionar(titulo):
 
 def listar():
     conn = sqlite3.connect("tarefas.db")
-    resultado = conn.execute("SELECT id,titulo,concluida FROM tarefas").fetchall()
+    resultado = conn.execute("SELECT id,titulo,concluida FROM tarefas ORDER BY id").fetchall()
     conn.close()
     return resultado
 
