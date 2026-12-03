@@ -1,4 +1,4 @@
-from banco import criar_tabela,adicionar, listar, concluido, excluir, ler_inteiro
+from banco import criar_tabela,adicionar, listar, concluido, excluir, ler_inteiro, ler_posicao
 
 def menu():
     while True:
@@ -23,29 +23,25 @@ def menu():
                         status = "concluido"
                     else:
                         status = "pendente"
-                    print(f"{posicao} - {titulo} x {status}\n")
+                    print(f"\n{posicao} - {titulo} x {status}\n")
             else:
                 print("Nenhuma tarefa encontrada!\n")
         elif resposta == 3:
-            posicao = ler_inteiro("ID: ")
-            tarefas = listar()
-            if 1 <= posicao <= len(tarefas):
-                tarefa = tarefas[posicao - 1]
-                idt = tarefa[0]
+            posicao = ler_inteiro("Digite a posição da tarefa: ")
+            idt = ler_posicao(posicao)
+            if idt is not None:
                 concluido(idt)
-                print(f"Tarefa concluida\n")
+                print("Tarefa concluida com sucesso!\n")
             else:
-                print("ID de tarefa não encontrada\n")
+                print("Número Inválido!\n")
         elif resposta == 4:
-            tarefas = listar()
-            posicao = ler_inteiro("ID: ")
-            if 1 <= posicao <= len(tarefas):
-                tarefa = tarefas[posicao - 1]
-                idt = tarefa[0]
+            posicao = ler_inteiro("Digite a posição da tarefa: ")
+            idt = ler_posicao(posicao)
+            if idt is not None:
                 excluir(idt)
-                print(f"Tarefa excluida com sucesso!\n")
+                print("Tarefa excluida com sucesso!\n")
             else:
-                print("ID de tarefa não encontrada\n")
+                print("Número Inválido!\n")
         elif resposta == 0:
             break
         else:

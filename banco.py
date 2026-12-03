@@ -41,3 +41,10 @@ def ler_inteiro(pergunta):
             print("Digite um valor inteiro!")
         else:
             return numero
+
+def ler_posicao(posicao):
+    tarefas = listar()
+    if 1<= posicao <= len(tarefas):
+        tarefa = tarefas[posicao - 1]
+        return tarefa[0]
+    return None
